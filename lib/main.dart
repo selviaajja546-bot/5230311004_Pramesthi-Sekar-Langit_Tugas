@@ -1,60 +1,52 @@
 import 'package:flutter/material.dart';
 
+// Import semua halaman
+import 'home_page.dart';
+import 'button_page.dart';
+import 'container_page.dart';
+import 'expanded_page.dart';
+import 'form_page.dart';
+import 'icon_page.dart';
+import 'layout_page.dart';
+import 'padding_page.dart';
+import 'stack_page.dart';
+import 'textfield_page.dart';
+
 void main() {
-  runApp(const MyApp());
+  runApp(const CreamyApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class CreamyApp extends StatelessWidget {
+  const CreamyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: IdentitasPage(),
-    );
-  }
-}
 
-class IdentitasPage extends StatelessWidget {
-  const IdentitasPage({super.key});
+      // 🌿 Theme Cream Estetik
+      theme: ThemeData(
+        scaffoldBackgroundColor: const Color(0xFFF5E6D3),
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text("Data Mahasiswa"),
-        centerTitle: true,
-      ),
-      body: Center(
-        child: Card(
-          elevation: 5,
-          margin: const EdgeInsets.all(20),
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
-                Text(
-                  "NPM: 5230311004",
-                  style: TextStyle(fontSize: 18),
-                ),
-                SizedBox(height: 10),
-                Text(
-                  "Nama: pramesthi sekar langit",
-                  style: TextStyle(fontSize: 18),
-                ),
-                SizedBox(height: 10),
-                Text(
-                  "Prodi: Sistem Informasi",
-                  style: TextStyle(fontSize: 18),
-                ),
-              ],
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFFEAD7C2),
+          foregroundColor: Colors.black87,
+          elevation: 0,
+          centerTitle: true,
+        ),
+
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFFEAD7C2),
+            foregroundColor: Colors.black87,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
             ),
           ),
         ),
       ),
+
+      home: const HomePage(),
     );
   }
 }
